@@ -3,7 +3,7 @@ import type { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 
 export interface JwtPayload {
-  userId: string;
+  userId: number;
   email: string;
   role: "customer" | "admin";
 }
@@ -12,7 +12,7 @@ export interface AuthRequest extends Request {
   user?: JwtPayload;
 }
 
-// Protect routes by verifying the JWT token
+// Protect routes using JWT authentication
 export const protect = (
   req: AuthRequest,
   res: Response,
@@ -42,7 +42,7 @@ export const protect = (
 
     if (
       typeof decoded === "string" ||
-      typeof decoded.userId !== "string" ||
+      typeof decoded.userId !== "number" ||
       typeof decoded.email !== "string" ||
       (decoded.role !== "customer" && decoded.role !== "admin")
     ) {
@@ -66,7 +66,7 @@ export const protect = (
   }
 };
 
-// Allow only administrators
+// Allow admin-only routes
 export const adminOnly = (
   req: AuthRequest,
   res: Response,
