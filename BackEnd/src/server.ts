@@ -7,8 +7,11 @@ import { initializeDatabase } from "./services/databaseService.js";
 
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+<<<<<<< HEAD
 import categoryRoutes from "./routes/categoryRoutes.js";
 
+=======
+>>>>>>> dev
 dotenv.config();
 
 const app = express();
@@ -16,6 +19,11 @@ const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
+<<<<<<< HEAD
+=======
+app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
+>>>>>>> dev
 
 // API routes
 app.use("/api/auth", authRoutes);
