@@ -1,4 +1,3 @@
-
 import type { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 
@@ -9,7 +8,11 @@ export interface JwtPayload {
 }
 
 export interface AuthRequest extends Request {
-  user?: JwtPayload;
+  user?: {
+    userId: number;
+    email: string;
+    role: "customer" | "admin";
+  };
 }
 
 // Protect routes using JWT authentication
