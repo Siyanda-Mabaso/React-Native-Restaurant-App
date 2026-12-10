@@ -1,4 +1,3 @@
-
 import type { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 
@@ -15,12 +14,8 @@ export interface AuthRequest extends Request {
     role: "customer" | "admin";
   };
 }
-<<<<<<< HEAD
-// Protect routes by verifying the JWT token
-=======
 
 // Protect routes using JWT authentication
->>>>>>> dev
 export const protect = (
   req: AuthRequest,
   res: Response,
@@ -48,19 +43,6 @@ export const protect = (
 
     const decoded = jwt.verify(token, jwtSecret);
 
-<<<<<<< HEAD
-  if (
-  typeof decoded === "string" ||
-  typeof decoded.userId !== "number" ||
-  typeof decoded.email !== "string" ||
-  (decoded.role !== "customer" && decoded.role !== "admin")
-) {
-  res.status(401).json({
-    message: "Invalid authentication token.",
-  });
-  return;
-}
-=======
     if (
       typeof decoded === "string" ||
       typeof decoded.userId !== "number" ||
@@ -72,7 +54,6 @@ export const protect = (
       });
       return;
     }
->>>>>>> dev
 
     req.user = {
       userId: decoded.userId,

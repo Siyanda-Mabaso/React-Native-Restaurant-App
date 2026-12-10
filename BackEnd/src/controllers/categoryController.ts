@@ -10,6 +10,11 @@ import {
   deleteCategory,
 } from "../services/categoryService.js";
 
+// Validate numeric category ID
+const isValidCategoryId = (id: string): boolean => {
+  return /^\d+$/.test(id) && Number.isSafeInteger(Number(id)) && Number(id) > 0;
+};
+
 // Create category (Admin only)
 export const addCategory = async (
   req: Request,
@@ -128,14 +133,14 @@ export const getCategoryById = async (
   try {
     const id = req.params.id;
 
-    if (typeof id !== "string") {
+    if (typeof id !== "string" || !isValidCategoryId(id)) {
       res.status(400).json({
-        message: "Please provide a valid category ID.",
+        message: "Please provide a valid numeric category ID.",
       });
       return;
     }
 
-    const category = await findCategoryById(id);
+    const category = await findCategoryById(Number(id));
 
     if (!category) {
       res.status(404).json({
@@ -165,9 +170,9 @@ export const editCategory = async (
   try {
     const id = req.params.id;
 
-    if (typeof id !== "string") {
+    if (typeof id !== "string" || !isValidCategoryId(id)) {
       res.status(400).json({
-        message: "Please provide a valid category ID.",
+        message: "Please provide a valid numeric category ID.",
       });
       return;
     }
@@ -233,7 +238,7 @@ export const editCategory = async (
       return;
     }
 
-    const category = await updateCategory(id, {
+    const category = await updateCategory(Number(id), {
       name,
       description,
       image_url,
@@ -280,14 +285,14 @@ export const removeCategory = async (
   try {
     const id = req.params.id;
 
-    if (typeof id !== "string") {
+    if (typeof id !== "string" || !isValidCategoryId(id)) {
       res.status(400).json({
-        message: "Please provide a valid category ID.",
+        message: "Please provide a valid numeric category ID.",
       });
       return;
     }
 
-    const deleted = await deleteCategory(id);
+    const deleted = await deleteCategory(Number(id));
 
     if (!deleted) {
       res.status(404).json({

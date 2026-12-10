@@ -2,7 +2,7 @@
 import { pool } from "../config/database.js";
 
 export interface Category {
-  id: string;
+  id: number;
   name: string;
   description: string | null;
   image_url: string | null;
@@ -74,7 +74,7 @@ export const findActiveCategories = async (): Promise<Category[]> => {
 
 // Get category by ID
 export const findCategoryById = async (
-  categoryId: string
+  categoryId: number
 ): Promise<Category | null> => {
   const result = await pool.query<Category>(
     `SELECT id, name, description, image_url, is_active, created_at
@@ -88,7 +88,7 @@ export const findCategoryById = async (
 
 // Update category
 export const updateCategory = async (
-  categoryId: string,
+  categoryId: number,
   data: UpdateCategoryInput
 ): Promise<Category | null> => {
   const { name, description, image_url, is_active } = data;
@@ -124,7 +124,7 @@ export const updateCategory = async (
 
 // Delete category
 export const deleteCategory = async (
-  categoryId: string
+  categoryId: number
 ): Promise<boolean> => {
   const result = await pool.query(
     `DELETE FROM categories WHERE id = $1`,
