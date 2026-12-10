@@ -1,4 +1,3 @@
-
 import type { Request, Response } from "express";
 
 import {
@@ -18,7 +17,7 @@ const isValidCategoryId = (id: string): boolean => {
 // Create category (Admin only)
 export const addCategory = async (
   req: Request,
-  res: Response
+  res: Response,
 ): Promise<void> => {
   try {
     const { name, description, image_url } = req.body;
@@ -86,7 +85,7 @@ export const addCategory = async (
 // Get all categories (Admin)
 export const getAllCategories = async (
   _req: Request,
-  res: Response
+  res: Response,
 ): Promise<void> => {
   try {
     const categories = await findAllCategories();
@@ -107,7 +106,7 @@ export const getAllCategories = async (
 // Get active categories (Public)
 export const getActiveCategories = async (
   _req: Request,
-  res: Response
+  res: Response,
 ): Promise<void> => {
   try {
     const categories = await findActiveCategories();
@@ -128,7 +127,7 @@ export const getActiveCategories = async (
 // Get category by ID (Public)
 export const getCategoryById = async (
   req: Request,
-  res: Response
+  res: Response,
 ): Promise<void> => {
   try {
     const id = req.params.id;
@@ -165,7 +164,7 @@ export const getCategoryById = async (
 // Update category (Admin only)
 export const editCategory = async (
   req: Request,
-  res: Response
+  res: Response,
 ): Promise<void> => {
   try {
     const id = req.params.id;
@@ -177,17 +176,9 @@ export const editCategory = async (
       return;
     }
 
-    const {
-      name,
-      description,
-      image_url,
-      is_active,
-    } = req.body;
+    const { name, description, image_url, is_active } = req.body;
 
-    if (
-      name !== undefined &&
-      (typeof name !== "string" || !name.trim())
-    ) {
+    if (name !== undefined && (typeof name !== "string" || !name.trim())) {
       res.status(400).json({
         message: "Category name must be a non-empty string.",
       });
@@ -216,10 +207,7 @@ export const editCategory = async (
       return;
     }
 
-    if (
-      is_active !== undefined &&
-      typeof is_active !== "boolean"
-    ) {
+    if (is_active !== undefined && typeof is_active !== "boolean") {
       res.status(400).json({
         message: "is_active must be true or false.",
       });
@@ -280,7 +268,7 @@ export const editCategory = async (
 // Delete category (Admin only)
 export const removeCategory = async (
   req: Request,
-  res: Response
+  res: Response,
 ): Promise<void> => {
   try {
     const id = req.params.id;
