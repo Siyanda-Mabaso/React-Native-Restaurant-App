@@ -7,6 +7,7 @@ import { initializeDatabase } from "./services/databaseService.js";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import categoryRoutes from "./routes/categoryRoutes.js";
+import menuItemRoutes from "./routes/menuItemRoutes.js";
 
 dotenv.config();
 
@@ -20,6 +21,7 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/categories", categoryRoutes);
+app.use("/api/menu-items", menuItemRoutes);
 
 // Root route
 app.get("/", (_req, res) => {
