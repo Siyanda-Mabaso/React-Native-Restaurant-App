@@ -9,9 +9,12 @@ export interface JwtPayload {
 }
 
 export interface AuthRequest extends Request {
-  user?: JwtPayload;
+  user?: {
+    userId: number;
+    email: string;
+    role: "customer" | "admin";
+  };
 }
-
 // Protect routes by verifying the JWT token
 export const protect = (
   req: AuthRequest,
